@@ -1,0 +1,40 @@
+set_messages -level expert
+
+set_atpg -verbose
+
+read_netlist -library ./../sim_lib/verilog_lib_combo.v
+
+read_netlist -library ./../sim_lib/verilog_lib_seq_udp.v
+    
+
+read_netlist ./../../SCAN/outputs/fulladder_scan.vg
+
+run_build_model full_adder
+
+report_violations N20
+set_drc ./../../SCAN/outputs/fulladder.spf
+      
+run_drc
+
+add_faults -all
+
+run_atpg -auto
+
+# write_patterns ./../patterns/stil/chain_p/chain_p.stil -format STIL99 - parallel -rep
+
+#write_patterns ./../patterns/stil/chain_p/chain_p.stil -format STIL99 -parallel -rep
+
+
+
+#write_patterns ./../patterns/stil/scan_p/scan_p.stil -format STIL99 - parallel -rep
+
+#write_patterns ./../patterns/stil/scan_s/scan_s.stil -format STIL99 -parallel -rep
+
+write_patterns full_adder_atpg.stil -format stil
+
+write_patterns full_adder_atpg_tb.v
+
+report_patterns -summary
+
+ report_faults -summary
+
