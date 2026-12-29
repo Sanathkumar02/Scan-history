@@ -1,0 +1,55 @@
+set work_dir "."
+
+set design_name full_adder
+
+set target_library /home/bvrit/Downloads/lsi_10k.db
+
+set link_library /home/bvrit/Downloads/lsi_10k.db
+
+exec rm -rf ./work
+
+define_design_lib work -path ./work
+    
+analyze ./../inputs/fulladder.v -format verilog
+
+read_verilog ./../inputs/fulladder.v
+
+link
+
+current_design
+
+compile -no_design_rule -scan
+
+write -format verilog -output ./../outputs/fulladder_prescan.vg  -hier
+
+write -format ddc -output ./../outputs/fulladder_prescan.ddc  -hier
+
+
+create_test_protocol
+
+dft_drc
+set_dft_signal -type ScanClock -port [get_ports clk_i] -view existing -
+timing {45 55}
+
+ set_dft_signal -type ScanClock -port [get_ports Clock] -view existing -timing {45 55}
+
+set_dft_signal -view existing_dft -type reset -port rst_i -active_state 1
+
+set_dft_signal -view existing_dft -type reset -port rst_i -active_state 1
+
+create_test_protocol
+
+dft_drc
+set_scan_configuration -max_length 500
+
+insert_dft
+
+
+
+write -format verilog -output ../outputs/fulladder_scan.vg  -hier
+
+write -format ddc     -output ../outputs/fulladder_scan.ddc -hier
+
+
+start_gui
+
