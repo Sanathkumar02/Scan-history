@@ -1,0 +1,66 @@
+/////////////////////////////////////////////////////////////
+// Created by: Synopsys DC Expert(TM) in wire load mode
+// Version   : T-2022.03-SP5
+// Date      : Mon Aug 24 08:26:24 2026
+/////////////////////////////////////////////////////////////
+
+
+module full_adder ( A, B, C_in, C_out, Clock, SUM, test_si, test_se );
+  input [3:0] A;
+  input [3:0] B;
+  output [3:0] SUM;
+  input C_in, Clock, test_si, test_se;
+  output C_out;
+  wire   c_out, n16, n17, n18, n19, n20, n21, n22, n23, n24, n25, n26, n27,
+         n28, n29, n30, n31, n32;
+  wire   [3:0] reg1;
+  wire   [3:0] reg2;
+  wire   [3:0] sum_i;
+
+  FD1S c_in_reg ( .D(C_in), .TI(SUM[2]), .TE(test_se), .CP(Clock), .Q(n17), 
+        .QN(n32) );
+  FD1S \reg1_reg[2]  ( .D(A[2]), .TI(reg1[1]), .TE(test_se), .CP(Clock), .Q(
+        reg1[2]), .QN(n16) );
+  FD1S \reg2_reg[0]  ( .D(B[0]), .TI(reg1[3]), .TE(test_se), .CP(Clock), .Q(
+        reg2[0]) );
+  FD1S \reg1_reg[3]  ( .D(A[3]), .TI(reg1[2]), .TE(test_se), .CP(Clock), .Q(
+        reg1[3]) );
+  FD1S \reg1_reg[1]  ( .D(A[1]), .TI(reg1[0]), .TE(test_se), .CP(Clock), .Q(
+        reg1[1]) );
+  FD1S \reg2_reg[3]  ( .D(B[3]), .TI(reg2[2]), .TE(test_se), .CP(Clock), .Q(
+        reg2[3]) );
+  FD1S \reg2_reg[2]  ( .D(B[2]), .TI(reg2[1]), .TE(test_se), .CP(Clock), .Q(
+        reg2[2]), .QN(n18) );
+  FD1S \reg2_reg[1]  ( .D(B[1]), .TI(reg2[0]), .TE(test_se), .CP(Clock), .Q(
+        reg2[1]) );
+  FD1S \reg1_reg[0]  ( .D(A[0]), .TI(n17), .TE(test_se), .CP(Clock), .Q(
+        reg1[0]) );
+  FD1S \SUM_reg[3]  ( .D(sum_i[3]), .TI(reg2[3]), .TE(test_se), .CP(Clock), 
+        .Q(SUM[3]) );
+  FD1S \SUM_reg[2]  ( .D(sum_i[2]), .TI(SUM[1]), .TE(test_se), .CP(Clock), .Q(
+        SUM[2]) );
+  FD1S \SUM_reg[1]  ( .D(sum_i[1]), .TI(SUM[0]), .TE(test_se), .CP(Clock), .Q(
+        SUM[1]) );
+  FD1S \SUM_reg[0]  ( .D(sum_i[0]), .TI(C_out), .TE(test_se), .CP(Clock), .Q(
+        SUM[0]) );
+  FD1S C_out_reg ( .D(c_out), .TI(test_si), .TE(test_se), .CP(Clock), .Q(C_out) );
+  EN U18 ( .A(n19), .B(n20), .Z(sum_i[3]) );
+  EN U19 ( .A(reg1[3]), .B(reg2[3]), .Z(n19) );
+  EO U20 ( .A(n21), .B(n22), .Z(sum_i[2]) );
+  EN U21 ( .A(reg1[2]), .B(reg2[2]), .Z(n21) );
+  EN U22 ( .A(n23), .B(n24), .Z(sum_i[1]) );
+  EN U23 ( .A(reg1[1]), .B(reg2[1]), .Z(n23) );
+  EN U24 ( .A(n32), .B(n25), .Z(sum_i[0]) );
+  EO U25 ( .A(reg2[0]), .B(reg1[0]), .Z(n25) );
+  IV U26 ( .A(n26), .Z(c_out) );
+  AO2 U27 ( .A(n20), .B(reg1[3]), .C(n27), .D(reg2[3]), .Z(n26) );
+  OR2 U28 ( .A(reg1[3]), .B(n20), .Z(n27) );
+  AO4 U29 ( .A(n22), .B(n16), .C(n28), .D(n18), .Z(n20) );
+  AN2 U30 ( .A(n16), .B(n22), .Z(n28) );
+  AO2 U31 ( .A(n24), .B(reg1[1]), .C(n29), .D(reg2[1]), .Z(n22) );
+  OR2 U32 ( .A(reg1[1]), .B(n24), .Z(n29) );
+  IV U33 ( .A(n30), .Z(n24) );
+  AO2 U34 ( .A(n17), .B(reg1[0]), .C(n31), .D(reg2[0]), .Z(n30) );
+  OR2 U35 ( .A(reg1[0]), .B(n17), .Z(n31) );
+endmodule
+
